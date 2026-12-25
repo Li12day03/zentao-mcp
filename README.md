@@ -6,7 +6,7 @@
 
 ## 启动
 
-在这台电脑上执行：
+执行：
 
 ```bash
 cp .env.example .env
@@ -20,7 +20,7 @@ uv run python main.py
 
 ## 连接
 
-其他人不用拉代码，在自己的 `~/.cursor/mcp.json` 里加上：
+在 `~/.cursor/mcp.json` 里加上：
 
 ```json
 {
