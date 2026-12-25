@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "zentao": {
+      "url": "http://127.0.0.1:8000/mcp",
+      "headers": {
+        "X-Zentao-Url": "http://192.168.1.66:10000",
+        "X-Zentao-Account": "你的账号",
+        "X-Zentao-Password": "你的密码",
+        "X-Zentao-Product-Id": "15",
+        "X-Zentao-Resolve-Comment": "false",
+        "X-Zentao-Auto-Resolve-Bug": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+---
+description: 禅道 Bug 修改后的确认、标记已解决和下一个 Bug 交互
+alwaysApply: true
+---
+
+后台只负责展示确认信息。确认是否改对、是否标记已解决、是否处理下一个，都由 Cursor 询问用户。
+
+用户指定 Bug 并完成修改后：
+
+1. 调用 `show_fix_confirm`，传入原因和解决方法，后台展示：
+   BUG ID：
+   标题：
+   原因：
+   解决方法：
+2. 询问用户修改是否正确。不正确就重新修改，改完后再次展示确认信息。
+3. 用户确认正确后：
+   - `ZENTAO_AUTO_RESOLVE_BUG=true` 时，直接调用 `resolve_bug`，并传入原因和解决方法。
+   - 默认 `false` 时，询问是否标记已解决。用户选择由程序标记时，调用 `resolve_bug`；用户选择手动点击时，不要调用。
+4. 是否写入禅道备注由 `ZENTAO_RESOLVE_COMMENT` 决定，默认不写入。
+5. 以上步骤完成后，询问是否进行下一个 Bug。
+6. `ZENTAO_AUTO_RESOLVE_BUG=false` 且未经用户确认时，不得把 Bug 标记为已解决。
